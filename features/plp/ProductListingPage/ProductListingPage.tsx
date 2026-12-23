@@ -1,13 +1,58 @@
-import { mockProducts } from "../mockProducts";
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { fetchProducts } from "@services/products/fetchProducts";
 import { ProductGrid } from "../ProductGrid/ProductGrid";
+import type { ProductListingStatus } from "./ProductListingPage.types";
+
+function getProductListingStatus(
+  isPending: boolean,
+  isError: boolean,
+): ProductListingStatus {
+  if (isPending) {
+    return "loading";
+  }
+
+  if (isError) {
+    return "error";
+  }
+
+  return "success";
+}
 
 export function ProductListingPage() {
+  const query = useQuery({
+    queryKey: ["products"],
+    queryFn: fetchProducts,
+  });
+
+  const status = getProductListingStatus(query.isPending, query.isError);
+
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8">
       <h1 className="text-2xl font-semibold text-zinc-950 dark:text-zinc-50">
         Products
       </h1>
-      <ProductGrid products={mockProducts} />
+      {status === "loading" ? (
+        <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          Loading products...
+        </p>
+      ) : null}
+      {status === "error" ? (
+        <div className="flex flex-col items-start gap-3">
+          <p className="text-sm text-red-600">Could not load products.</p>
+          <button
+            type="button"
+            className="rounded-md bg-zinc-900 px-3 py-2 text-sm font-medium text-white dark:bg-zinc-100 dark:text-zinc-900"
+            onClick={() => query.refetch()}
+          >
+            Try again
+          </button>
+        </div>
+      ) : null}
+      {status === "success" && query.data ? (
+        <ProductGrid products={query.data} />
+      ) : null}
     </main>
   );
 }

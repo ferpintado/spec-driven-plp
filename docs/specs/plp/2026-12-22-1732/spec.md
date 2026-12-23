@@ -6,7 +6,7 @@
 - Type: high-level requirements spec
 - Implementation plan: not in scope for this document
 
-This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1 is implemented. Later milestones have not started.
+This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1 and G2 are approved. F1 is in progress. I1 and R1 have not started.
 
 ## Goal
 
@@ -116,7 +116,7 @@ Spec agreement stays first. Implementation checkpoints are grouped by feature an
 | ID | Deliverable | Human check | Status |
 | --- | --- | --- | --- |
 | G1 | Render the PLP with mock products: responsive 2-column mobile and 4-column desktop grid, tiles with image, title, price, rating, and a visible Add to Cart button | Open the page and confirm the mock grid and tiles on desktop and mobile, before any product request | done |
-| G2 | Replace mock products with React Query data from `https://fakestoreapi.com/products` | Reload the page and confirm the same grid now shows live products | not started |
+| G2 | Replace mock products with React Query data from `https://fakestoreapi.com/products` | Reload the page and confirm the same grid now shows live products | done |
 
 ### Filtering
 
