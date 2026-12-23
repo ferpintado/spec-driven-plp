@@ -6,6 +6,7 @@ import { fetchProducts } from "@services/products/fetchProducts";
 import { CategoryFilter } from "../CategoryFilter/CategoryFilter";
 import { filterProductsByCategory } from "../filterProductsByCategory";
 import { getProductCategories } from "../getProductCategories";
+import { richInsert } from "../plpConfig";
 import { ProductGrid } from "../ProductGrid/ProductGrid";
 import { uniqueProducts } from "../uniqueProducts";
 import { useInfiniteProductCount } from "../useInfiniteProductCount";
@@ -72,7 +73,7 @@ export function ProductListingPage() {
             value={category}
             onChange={setCategory}
           />
-          <ProductGrid products={visibleProducts} />
+          <ProductGrid products={visibleProducts} richInsert={richInsert} />
           {hasMore ? (
             <div ref={sentinelRef} className="h-8" aria-hidden="true" />
           ) : (

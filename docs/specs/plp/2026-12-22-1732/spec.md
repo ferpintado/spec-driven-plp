@@ -6,7 +6,7 @@
 - Type: high-level requirements spec
 - Implementation plan: not in scope for this document
 
-This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1, G2, F1, and I1 are approved. R1 has not started.
+This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1, G2, F1, and I1 are approved. R1 is implemented.
 
 ## Goal
 
@@ -135,7 +135,7 @@ Spec agreement stays first. Implementation checkpoints are grouped by feature an
 
 | ID | Deliverable | Human check | Status |
 | --- | --- | --- | --- |
-| R1 | Insert a configuration-driven full-width component after the configured row, and keep it working with responsive layout, filtering, and infinite scrolling | Confirm the banner appears after the configured row on desktop and mobile, still appears after filtering and scrolling, and moves when the row value changes | not started |
+| R1 | Insert a configuration-driven full-width component after the configured row, and keep it working with responsive layout, filtering, and infinite scrolling | Confirm the banner appears after the configured row on desktop and mobile, still appears after filtering and scrolling, and moves when the row value changes | done |
 
 ## Agreed decisions
 
