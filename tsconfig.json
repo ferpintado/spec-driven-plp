@@ -19,7 +19,10 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@features/*": ["./features/*"],
+      "@services/*": ["./services/*"],
+      "@shared/*": ["./shared/*"]
     }
   },
   "include": [

@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+@source "../../features";
+@source "../../shared";
+@source "../../services";
+
 :root {
   --background: #ffffff;
   --foreground: #171717;
