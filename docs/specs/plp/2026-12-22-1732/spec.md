@@ -6,7 +6,7 @@
 - Type: high-level requirements spec
 - Implementation plan: not in scope for this document
 
-This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1 and G2 are approved. F1 is in progress. I1 and R1 have not started.
+This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1, G2, and F1 are approved. I1 and R1 have not started.
 
 ## Goal
 
@@ -122,7 +122,7 @@ Spec agreement stays first. Implementation checkpoints are grouped by feature an
 
 | ID | Deliverable | Human check | Status |
 | --- | --- | --- | --- |
-| F1 | Apply and clear a category string filter without a page refresh | Choose a category, confirm only matching products remain, then clear and confirm the full list returns | not started |
+| F1 | Apply and clear a category string filter without a page refresh | Choose a category, confirm only matching products remain, then clear and confirm the full list returns | done |
 
 ### Infinite scrolling
 

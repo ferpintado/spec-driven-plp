@@ -1,7 +1,11 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import { fetchProducts } from "@services/products/fetchProducts";
+import { CategoryFilter } from "../CategoryFilter/CategoryFilter";
+import { filterProductsByCategory } from "../filterProductsByCategory";
+import { getProductCategories } from "../getProductCategories";
 import { ProductGrid } from "../ProductGrid/ProductGrid";
 import type { ProductListingStatus } from "./ProductListingPage.types";
 
@@ -21,12 +25,16 @@ function getProductListingStatus(
 }
 
 export function ProductListingPage() {
+  const [category, setCategory] = useState<string | null>(null);
   const query = useQuery({
     queryKey: ["products"],
     queryFn: fetchProducts,
   });
 
   const status = getProductListingStatus(query.isPending, query.isError);
+  const products = query.data ?? [];
+  const categories = useMemo(() => getProductCategories(products), [products]);
+  const visibleProducts = filterProductsByCategory(products, category);
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8">
@@ -50,8 +58,15 @@ export function ProductListingPage() {
           </button>
         </div>
       ) : null}
-      {status === "success" && query.data ? (
-        <ProductGrid products={query.data} />
+      {status === "success" ? (
+        <>
+          <CategoryFilter
+            categories={categories}
+            value={category}
+            onChange={setCategory}
+          />
+          <ProductGrid products={visibleProducts} />
+        </>
       ) : null}
     </main>
   );
