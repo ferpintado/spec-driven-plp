@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spec-driven Product Listing Page
 
-## Getting Started
+Mock e-commerce Product Listing Page built from the agreed spec in [`docs/specs/plp/2026-12-22-1732/spec.md`](docs/specs/plp/2026-12-22-1732/spec.md).
 
-First, run the development server:
+The page shows a responsive product grid, a category filter, infinite scrolling, and a configuration-driven promotional banner.
+
+## Spec-driven development
+
+This project followed spec-driven development. The requirements were written and agreed first, then implementation followed that spec instead of starting from code.
+
+The spec is the source of truth for what the page must do. Work moved through human-testable milestones: mock grid, live products, category filter, infinite scrolling, then the rich insert. Each milestone was checked against the spec before the next one started. Decisions made along the way are recorded in [`docs/specs/plp/2026-12-22-1732/`](docs/specs/plp/2026-12-22-1732/).
+
+## How to run
+
+Requirements:
+
+- Node.js 20 or later
+- npm
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Other useful commands:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+npm run lint
+```
 
-## Learn More
+`npm start` serves the production build from `npm run build`.
 
-To learn more about Next.js, take a look at the following resources:
+## AI tools used
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+This project was built with [Cursor](https://cursor.com), following the spec-driven workflow above.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Limitations
 
-## Deploy on Vercel
+This project is a mock product listing page, so some parts are not complete. This is normal for the current scope.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+You can see the products, filter by category, and scroll to load more. But there is no real shopping cart. The Add to Cart button is only visible, it does not save anything. Also there is no checkout, no search, and no product detail page.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The products come from the Fake Store API. If the API is down or slow, the page cannot show the products. The API returns all products in one time, so the page gets the full list first and then shows 8 products each time you scroll. This is ok for a small list, but it is not good for a big catalog.
+
+If you refresh the page, the selected category is lost, and also how many products you already loaded. When you change the category, the page does not go back to the top.
+
+The promotional banner is only one type, and it appears only one time in the grid. This can be extended to support multiple components.
+
+There are no unit tests or automated tests in this project for now.
+
+Usability and accessibility was not tested. This can also be done.
