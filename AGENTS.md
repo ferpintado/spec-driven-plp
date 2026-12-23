@@ -15,3 +15,62 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Project agent rules
+
+These rules apply to all work in this repository.
+
+## Testing
+
+Do not run any testing or browser testing until the user explicitly says so.
+
+This includes unit tests, integration tests, end-to-end tests, lint-as-verification, production builds used as checks, `curl` against the app, and opening or driving a browser.
+
+## Project structure
+
+- Keep feature files under `/features`.
+- Keep shared components under `/shared`.
+- Keep service components under `/services`.
+- Next.js App Router files stay in `src/app` and should import from `/features`, `/shared`, and `/services`.
+
+Suggested layout:
+
+```text
+/features/<feature-name>/   feature UI, hooks, types, and feature-only helpers
+/shared/                    shared UI components used across features
+/services/                  service components: API clients, data access, integrations
+/docs/                      decision records
+src/app/                    Next.js routes, layouts, and route-level wiring
+```
+
+## React and JavaScript
+
+- Follow KISS: keep implementations simple and direct.
+- Follow DRY: do not duplicate logic. Extract shared code only when the same behavior is actually repeated.
+
+## Component naming
+
+Use this file pattern for components:
+
+- `ComponentName.tsx` — component
+- `ComponentName.test.tsx` — test
+- `ComponentName.types.ts` — types
+
+Use PascalCase for `ComponentName`. Keep a component, its test, and its types together in the same folder.
+
+## Styling
+
+- Use Tailwind CSS for all styling.
+- Do not add CSS modules, styled-components, Emotion, or other CSS-in-JS libraries unless a decision is recorded in `/docs`.
+
+## Shared components
+
+- Identify common components as they appear.
+- Extract a component into `/shared` only after it is used 3 times.
+- Until the third use, keep the component local to the feature that needs it.
+
+## Documentation
+
+- Document every project decision in `/docs`.
+- Each decision record should include the date, the decision, the reason, and any alternatives that were rejected.
+- When a later change reverses or updates a decision, add a new record and link it to the earlier one.
