@@ -39,7 +39,9 @@ Suggested layout:
 /features/<feature-name>/   feature UI, hooks, types, and feature-only helpers
 /shared/                    shared UI components used across features
 /services/                  service components: API clients, data access, integrations
-/docs/                      decision records
+/docs/                      project-wide decision records
+/docs/specs/<main-spec>/<YYYY-MM-DD-HHMM>/
+                            main spec and its dated decision records
 src/app/                    Next.js routes, layouts, and route-level wiring
 ```
 
@@ -69,8 +71,18 @@ Use PascalCase for `ComponentName`. Keep a component, its test, and its types to
 - Extract a component into `/shared` only after it is used 3 times.
 - Until the third use, keep the component local to the feature that needs it.
 
+## Specs
+
+- Group specs by the main spec and the date-time the spec was created.
+- Put each spec in `/docs/specs/<main-spec>/<YYYY-MM-DD-HHMM>/`.
+- Keep the main spec file at `/docs/specs/<main-spec>/<YYYY-MM-DD-HHMM>/spec.md`.
+- Keep decision records for that spec in the same folder.
+- Name those decision records `<YYYY-MM-DD-HHMM>-<topic>.md`.
+- Example: `/docs/specs/plp/2026-12-22-1732/spec.md`.
+
 ## Documentation
 
 - Document every project decision in `/docs`.
+- Keep project-wide decisions that are not tied to a spec in `/docs`.
 - Each decision record should include the date, the decision, the reason, and any alternatives that were rejected.
 - When a later change reverses or updates a decision, add a new record and link it to the earlier one.
