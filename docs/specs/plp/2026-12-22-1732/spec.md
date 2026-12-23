@@ -6,7 +6,7 @@
 - Type: high-level requirements spec
 - Implementation plan: not in scope for this document
 
-This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1, G2, and F1 are approved. I1 is implemented. R1 has not started.
+This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1, G2, F1, and I1 are approved. R1 has not started.
 
 ## Goal
 

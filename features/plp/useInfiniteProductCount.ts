@@ -30,7 +30,7 @@ export function useInfiniteProductCount(totalCount: number, resetKey: string) {
     observer.observe(sentinel);
 
     return () => observer.disconnect();
-  }, [hasMore, totalCount]);
+  }, [hasMore, totalCount, visibleCount]);
 
   return { visibleCount, sentinelRef, hasMore };
 }

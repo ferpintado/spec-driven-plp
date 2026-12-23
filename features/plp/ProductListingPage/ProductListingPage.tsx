@@ -75,7 +75,11 @@ export function ProductListingPage() {
           <ProductGrid products={visibleProducts} />
           {hasMore ? (
             <div ref={sentinelRef} className="h-8" aria-hidden="true" />
-          ) : null}
+          ) : (
+            <p className="text-center text-sm text-zinc-600 dark:text-zinc-400">
+              No more items
+            </p>
+          )}
         </>
       ) : null}
     </main>
