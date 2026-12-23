@@ -53,6 +53,8 @@ You can see the products, filter by category, and scroll to load more. But there
 
 The products come from the Fake Store API. If the API is down or slow, the page cannot show the products. The API returns all products in one time, so the page gets the full list first and then shows 8 products each time you scroll. This is ok for a small list, but it is not good for a big catalog.
 
+The product list is cached only in the browser memory. If you refresh the page, the cache is gone and the page asks the API again. The cache is also not saved on the server, so the first load always needs the network. There is no long cache time configured, so the data can become old very fast, or the page can fetch again when you come back to the tab. Product images can be cached by the browser, but the product data itself is not kept after refresh. Depending the traffic and how often does the product changes we can define a caching strategy.
+
 If you refresh the page, the selected category is lost, and also how many products you already loaded. When you change the category, the page does not go back to the top.
 
 The promotional banner is only one type, and it appears only one time in the grid. This can be extended to support multiple components.
