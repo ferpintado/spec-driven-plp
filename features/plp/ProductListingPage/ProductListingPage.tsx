@@ -7,6 +7,8 @@ import { CategoryFilter } from "../CategoryFilter/CategoryFilter";
 import { filterProductsByCategory } from "../filterProductsByCategory";
 import { getProductCategories } from "../getProductCategories";
 import { ProductGrid } from "../ProductGrid/ProductGrid";
+import { uniqueProducts } from "../uniqueProducts";
+import { useInfiniteProductCount } from "../useInfiniteProductCount";
 import type { ProductListingStatus } from "./ProductListingPage.types";
 
 function getProductListingStatus(
@@ -32,9 +34,14 @@ export function ProductListingPage() {
   });
 
   const status = getProductListingStatus(query.isPending, query.isError);
-  const products = query.data ?? [];
+  const products = uniqueProducts(query.data ?? []);
   const categories = useMemo(() => getProductCategories(products), [products]);
-  const visibleProducts = filterProductsByCategory(products, category);
+  const matchingProducts = filterProductsByCategory(products, category);
+  const { visibleCount, sentinelRef, hasMore } = useInfiniteProductCount(
+    matchingProducts.length,
+    category ?? "all",
+  );
+  const visibleProducts = matchingProducts.slice(0, visibleCount);
 
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-4 py-8">
@@ -66,6 +73,9 @@ export function ProductListingPage() {
             onChange={setCategory}
           />
           <ProductGrid products={visibleProducts} />
+          {hasMore ? (
+            <div ref={sentinelRef} className="h-8" aria-hidden="true" />
+          ) : null}
         </>
       ) : null}
     </main>

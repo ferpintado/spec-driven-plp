@@ -1,7 +1,7 @@
 # KISS, DRY, and component naming
 
 - Date: 2026-12-22
-- Status: accepted
+- Status: updated by [Test files are unit tests only](./2026-12-22-1801-test-files-are-unit-tests-only.md)
 
 ## Decision
 
@@ -14,6 +14,8 @@ Components use this naming pattern:
 - `ComponentName.types.ts` for types
 
 `ComponentName` is PascalCase. A component, its test, and its types stay together in the same folder.
+
+`ComponentName.test.tsx` is only for unit testing. See [Test files are unit tests only](./2026-12-22-1801-test-files-are-unit-tests-only.md).
 
 ## Reason
 

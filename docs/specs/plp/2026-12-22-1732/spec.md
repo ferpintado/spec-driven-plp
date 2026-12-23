@@ -6,7 +6,7 @@
 - Type: high-level requirements spec
 - Implementation plan: not in scope for this document
 
-This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1, G2, and F1 are approved. I1 and R1 have not started.
+This is the main requirements reference for the mock e-commerce Product Listing Page. Everything is created from scratch. The spec is agreed. G1, G2, and F1 are approved. I1 is implemented. R1 has not started.
 
 ## Goal
 
@@ -96,6 +96,7 @@ These come from `AGENTS.md` and apply to later implementation:
 - Styling uses Tailwind CSS
 - React and JavaScript follow KISS and DRY
 - Components use `ComponentName.tsx`, `ComponentName.test.tsx`, and `ComponentName.types.ts`
+- `ComponentName.test.tsx` files are only for unit testing
 - Extract a shared component only after 3 uses
 - Document decisions in `/docs`
 
@@ -128,7 +129,7 @@ Spec agreement stays first. Implementation checkpoints are grouped by feature an
 
 | ID | Deliverable | Human check | Status |
 | --- | --- | --- | --- |
-| I1 | Load more products on scroll, with no duplicates, and stop when every matching product is shown | Scroll the page, confirm more products appear once, and confirm loading stops at the end of the list | not started |
+| I1 | Load more products on scroll, with no duplicates, and stop when every matching product is shown | Scroll the page, confirm more products appear once, and confirm loading stops at the end of the list | done |
 
 ### Rich product grid
 

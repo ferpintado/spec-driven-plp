@@ -26,6 +26,8 @@ Do not run any testing or browser testing until the user explicitly says so.
 
 This includes unit tests, integration tests, end-to-end tests, lint-as-verification, production builds used as checks, `curl` against the app, and opening or driving a browser.
 
+`ComponentName.test.tsx` files are only for unit testing. Put only unit tests in those files. Move any other function out of a `.test.tsx` file and into the component, types, or helper file that owns that behavior. Do not keep placeholder checks, mock-data assertions, or production helpers in `.test.tsx` files.
+
 ## Project structure
 
 - Keep feature files under `/features`.
@@ -55,7 +57,7 @@ src/app/                    Next.js routes, layouts, and route-level wiring
 Use this file pattern for components:
 
 - `ComponentName.tsx` — component
-- `ComponentName.test.tsx` — test
+- `ComponentName.test.tsx` — unit tests only
 - `ComponentName.types.ts` — types
 
 Use PascalCase for `ComponentName`. Keep a component, its test, and its types together in the same folder.
